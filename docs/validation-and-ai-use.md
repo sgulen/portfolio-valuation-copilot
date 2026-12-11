@@ -15,17 +15,23 @@ All **8 tests** passed after my final code edit (`Ran 8 tests in 5.068s — OK`)
 7. **Evidence-graph completeness check:** `docs/evidence-graph.csv` has all 11 required columns and no empty cells (`PASS`).
 
 ## Locked Changed-Input Record
-> **Student Action Before Running:** Write and commit your AI-off prediction to GitHub **before** executing the changed-input run, then paste the commit URL and observed numbers below.
-
-- **Timestamp (ET) & Pre-Run Git Commit URL:** `[COMPLETE BEFORE RUN: YYYY-MM-DD HH:MM ET | GitHub commit URL]`
-- **Input changed:** `market_share_price` in `CorporateInputs` (and/or `risk_free_rate` in `WaccComponents`).
-- **Old value -> New value (with units):** `$880.00/share -> $400.00/share` (or `risk_free_rate 4.25% -> 6.00%`).
+- **Timestamp (ET) & Pre-Run Git Commit URL:** 2026-12-10 11:08 PM ET | https://github.com/sgulen/portfolio-valuation-copilot/commit/6ec00ba73f93fc82e6682df501cf861bdded75a2
+- **Input changed:** market_share_price in CorporateInputs 
+- **Old value -> New value (with units):** $880.00/share -> $400.00/share
 - **Human AI-off prediction (mechanism, direction, magnitude, decision effect):**
-  - *Mechanism:* `[Write in your own words before running — e.g., lowering market price below $466.75 flips COST's 5-year DCF implied annual return from negative to positive, changing corporate_gate from WATCH to PASS; however, the 8% single-issuer cap limits COST to at most 8%, and Meridian's 36-month window shift remains >= 10%, so portfolio_action stays REJECT ALLOCATION.]`
+  - *Mechanism:* By lowering market price below $466.75, COST's 5-year DCF implied annual 5-year return becomes positive, making corporate_gate output PASS. The 8% COST cap remains under Meridian's 36-month window shift (>= 10%), keeping the decision to REJECT ALLOCATION.
+  - 
 - **Observed Result After AI-Closed Run:**
-  - *Before:* `[Fill from run]`
-  - *After:* `[Fill from run]`
-  - *Match & Diagnosis:* `[Reconcile prediction vs. actual result]`
+  - *Before:* $880.00/share): COST DCF value = $466.75/share   (-46.96%), implied 5Y annual return = -11.91%, COST     Corporate Gate = WATCH; Equal weight = -0.08% net (-22.41% worst 12m, FAIL); Constrained mix = 60% BIL / 40% ACWI / 0% COST (6.69% net, 6.05% vol, -6.51% worst 12m, PASS); 36m Window Shift = 25%; Portfolio Action = REJECT ALLOCATION; System Verdict = DEFER / REVISE.
+  **- *After:***
+    - COST DCF value = $466.75/share (+16.69% upside)
+    - Implied 5Y annual return = +3.13%,
+    - COST Corporate Gate = PASS; Equal weight improved to 2.93% net (-13.21% worst 12m, still FAIL)
+    - Constrained mix stayed 60% BIL / 40% ACWI / 0% COST (6.69% net, 6.05% vol, -6.51% worst 12m, PASS)
+    - 36m Window Shift = 25.00%
+    - Portfolio Action = Reject Allocation
+    - System Verdict = Defer/Revise.
+  **- *Match & Diagnosis:*** Lowering the market price from $880.00 to $400.00 changed COST's DCF implied 5-year return from -11.91% to +3.13% and moved corporate gate from WATCH to PASS, lifting the equal-weight portfolio return from -0.08% to 2.93%. However, COST stayed at 0% in the constrained minimum-volatility mix because its 3.13% implied return and 22% assumed volatility are dominated by BIL and ACWI, and the 25.00% 36-month window shift kept the committee verdict at Reject Allocation/Defer/Revise.
 
 ## Generative AI Use, Two-System Comparison, and Challenged Claim
 - **AI Systems Used & Compared:**
