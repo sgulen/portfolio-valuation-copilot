@@ -1,40 +1,83 @@
-# Portfolio & Valuation Copilot — Integrated Financial Analysis Capstone
+# Portfolio & Valuation Copilot
 
-AI disclosure: I used AI coding assistants (OpenAI Codex and Gemini) to help develop, test, and integrate the Python modules, and Purdue GenAI Studio (with a documented manual-protocol fallback) for qualitative 10-K and mandate risk synthesis. All financial assumptions, model choices, validation checks, and final recommendations are mine.  
-Educational notice: This system is for educational purposes only and is not investment advice.
+An explainable Python and Streamlit decision workbench that connects corporate valuation, 10-K quality screens, portfolio construction, mandate constraints, cost treatment, stress testing, and a guarded generative-AI committee brief.
 
-## Committee Decision (Two-Part Recommendation)
-- **Part 1 — Portfolio Action:** **REJECT ALLOCATION.** Keep capital unallocated (`COST` weight = `0%`; core `BIL 60% / ACWI 40%` stays unallocated).
-- **Part 2 — System Approval Verdict:** **DEFER / REVISE.** Do not approve the integrated system for live decision use until the `25%` 36-month estimation-window weight shift is reduced below the `10%` stop trigger (e.g., via shrinkage or regime-conditioned return inputs) and market/10-K valuation inputs share one automated live as-of feed.
+I built this capstone to answer a practical question: **can a portfolio recommendation still pass when a company-level valuation gate, portfolio rules, implementation costs, and estimation-window stress are evaluated together?** In this run, the system’s answer is no: it rejects immediate allocation and defers live decision use until the methodology is revised.
 
-## What This System Integrates
-- **Corporate Finance Module (`src/corporate.py`):** Provides component-built valuation and 10-K quality screens for **Costco Wholesale Corp. (`COST`)** (or any user-entered ticker). Core design decisions:
-  1. Component-built **WACC** (`8.27%` from `4.25%` risk-free rate, `0.85` beta, `5.00%` ERP, and after-tax debt).
-  2. Explicit **operating-cash policy** retaining `2.0%` of revenue (`$6,063.1M`) as required working liquidity so only excess cash (`$5,936.9M`) enters the equity bridge.
-  3. Declared **peer EV/Revenue cross-check** (`0.69x` DCF-implied vs. `1.25x` peer multiple).
-  4. Outputs **`dcf_implied_annual_return` (`-11.91%`)**, **`downside_loss_pct` (`-61.67%`)**, and **`corporate_gate` (`WATCH`)** directly into the portfolio optimizer.
-- **Portfolio & Robo-Advisor Investment Management (`src/portfolio_engine.py`, `src/results.py`):** Combines historical return analysis, mandate personalization, cost-aware optimization, and stress testing. Core controls:
-  1. **Complete-month discipline:** Excludes the partial `2026-10-22` row from analysis, retaining `58` complete monthly returns through `2026-09-01`.
-  2. **Explicit cost deduction & `CPI + 4%` hurdle:** Deducts ETF TER (`14–32 bps`) + rebalancing cost (`10 bps`) and compares net return (`6.69%`) against `CPI + 4%` (`6.50%`, leaving `+0.19%` margin).
-  3. **Binding 12-month loss limit (`15.00%`)** + **8% single-issuer cap**.
-  4. **Dynamic sidebar wiring across all 4 required stresses:** 36-month window, `-150 bps` equity estimate haircut, `+50 bps` cost shock, and tightened constraints.
-- **Load-Bearing Generative AI & Guard (`src/ai_advisor.py`):**
-  - Function: `src/ai_advisor.py::call_genai_studio` (Purdue GenAI Studio API / documented Manual AI Protocol fallback) + `src/ai_advisor.py::audit_ai_output` (numeric grounding + verdict-consistency guard).
+> Educational purposes only. This project is not investment advice.
 
-## Setup and Run
+## Decision at a glance
 
-Open PowerShell and move into the repository:
+| Decision | Result |
+| --- | --- |
+| Portfolio action | **REJECT ALLOCATION** |
+| System approval verdict | **DEFER / REVISE** |
+| COST constrained weight | **0.00%** |
+| Base constrained mix | **60% BIL / 40% ACWI** |
+| 36-month stress mix | **85% BIL / 15% ACWI** |
+| Weight shift | **25 percentage points** |
+| Stop trigger | **10 percentage points** |
+
+The base constrained mix clears its `CPI + 4%` net hurdle, but the 36-month estimation-window stress moves the recommended mix by 25 percentage points—well above the 10-point stop trigger. That instability is why the system does not approve live capital deployment.
+
+## What the workbench does
+
+The application connects three decision layers:
+
+1. **Corporate finance gate** — builds a component WACC, bridges enterprise value to equity value, runs a DCF and peer cross-check, and evaluates Buffett, Graham, and Burry-style 10-K screens for Costco Wholesale Corp. (`COST`).
+2. **Portfolio and robo-advisor engine** — loads complete monthly ETF returns, applies a client mandate, deducts explicit costs, enforces reserve and issuer limits, and selects a constrained lowest-volatility mix.
+3. **AI committee brief** — supplies verified Python evidence to Purdue GenAI Studio or the documented manual protocol, then audits generated text for unsupported numbers and verdict contradictions.
+
+The Streamlit app exposes the inputs, intermediate calculations, four required stress cases, visible evidence, and final recommendation in one place.
+
+## Key results from the current run
+
+### Corporate valuation gate
+
+| Measure | Result |
+| --- | ---: |
+| WACC | **8.27%** |
+| DCF value per COST share | **$466.75** |
+| Market reference | **$880.00** |
+| DCF gap to market | **-46.96%** |
+| DCF-implied annual return | **-11.91%** |
+| Corporate gate | **WATCH** |
+| COST weight in constrained portfolio | **0.00%** |
+
+The DCF retains 2.0% of revenue as required operating cash, leaving `$5,936.9M` of excess cash in the equity bridge. The peer cross-check is `0.69x` DCF-implied EV/Revenue versus a declared `1.25x` peer multiple.
+
+### Base constrained portfolio
+
+| Measure | Result |
+| --- | ---: |
+| Allocation | **60% BIL / 40% ACWI** |
+| Gross return | **7.00%** |
+| Cost drag | **0.31%** |
+| Net return | **6.69%** |
+| Margin over CPI + 4% | **+0.19%** |
+| Volatility | **6.05%** |
+| Worst 12-month loss | **-6.51%** |
+| Reserve-eligible weight | **60.00%** |
+| Verdict | **PASS** |
+
+### Four stress cases
+
+The engine also evaluates a 36-month estimation window, a `-150 bps` equity-return haircut, a `+50 bps` implementation-cost shock, and tightened constraints. The 36-month case is the binding failure: it changes the constrained mix from `60% BIL / 40% ACWI` to `85% BIL / 15% ACWI`, a 25-point shift.
+
+## Quick start
+
+### First run
+
+Open PowerShell and run:
 
 ```powershell
 cd "C:\Users\roseg\OneDrive\Desktop\Finance_AI_Selin_Gulen\portfolio-valuation-copilot"
-
-# First run only: create the local environment and install dependencies.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-For later runs, activate the existing environment and launch the app:
+### Run the app again
 
 ```powershell
 cd "C:\Users\roseg\OneDrive\Desktop\Finance_AI_Selin_Gulen\portfolio-valuation-copilot"
@@ -42,48 +85,63 @@ cd "C:\Users\roseg\OneDrive\Desktop\Finance_AI_Selin_Gulen\portfolio-valuation-c
 python -m streamlit run app.py
 ```
 
-Open `http://localhost:8501` in a browser. Press `Ctrl+C` in PowerShell to stop Streamlit.
+Open <http://localhost:8501>. Press `Ctrl+C` in PowerShell to stop Streamlit.
 
-Run the validation and export steps when you want to recheck or refresh the visible outputs:
-
-```powershell
-python -m unittest discover -s tests -v
-python export_results.py
-```
-
-If PowerShell blocks environment activation, run Streamlit directly from the existing environment:
+If PowerShell blocks activation, use the environment’s interpreter directly:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-For the documented fresh-environment timing and headless HTTP check, see [`docs/cold-run-log.md`](docs/cold-run-log.md).
-
-### Cold-run command sequence
-
-The complete first-run sequence is:
+### Re-run validation and exports
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python export_results.py
-python -m streamlit run app.py
 ```
 
-## Repository Map
-- `app.py` — Streamlit web application combining corporate research gate, portfolio/4-stress engine, and GenAI brief + output audit.
-- `src/corporate.py` — Component WACC, operating-cash bridge, FCFF DCF, reverse DCF, peer check, and Lab 05 benchmark.
-- `src/edgar_facts.py` — SEC EDGAR 10-K XBRL parser and Buffett/Graham/Burry panel screens.
-- `src/portfolio_engine.py` — Complete-month loader, cost-adjusted optimizer, `CPI + 4%`, worst-12-month loss check, and analytic 2-asset test.
-- `src/results.py` — Single source of truth connecting corporate outputs into portfolio scenarios and 4 stresses.
-- `src/ai_advisor.py` — Purdue GenAI Studio integration, manual protocol prompt builder, and `audit_ai_output` guard.
-- `export_results.py` — Generates `docs/visible-output.json` and `docs/visible-output.md`.
-- `tests/test_capstone.py` — Independent known-answer, complete-month, loud-failure, cross-component, and AI-guard tests.
-- `docs/` — Visible output, decision memo, validation & AI-use record, launch post, evidence graph, cold-run log, and manifest.
+`export_results.py` regenerates [`docs/visible-output.json`](docs/visible-output.json) and [`docs/visible-output.md`](docs/visible-output.md) from the calculation results. The fresh-environment commands, timings, and headless HTTP check are recorded in [`docs/cold-run-log.md`](docs/cold-run-log.md).
 
-## Data Sources and Limitations
-- ETF monthly adjusted-close prices (`BIL`, `IEF`, `LQD`, `ACWI`) from Yahoo Finance through `2026-09-01` (`58` complete monthly returns).
-- `COST` 10-K quality snapshot retained from my `2026-11-07` SEC EDGAR run (`$303,154M` FY2026 revenue, `$9,382M` owner earnings, `1.06` current ratio, `1.49` liabilities/equity). Non-10-K DCF bridge cash/debt/shares/price and peer multiple are explicit analyst assumptions in offline mode unless live SEC EDGAR fetch is enabled.
-- Trailing historical return estimates are not forward-looking forecasts, and single-stock covariance to ETFs is parameterized rather than estimated from daily equity history.
+## Data boundary and assumptions
+
+- ETF prices for `BIL`, `IEF`, `LQD`, and `ACWI` use monthly adjusted-close data through **2026-09-01**, producing **58 complete monthly returns**. The partial `2026-10-22` observation is excluded.
+- The `COST` quality screen uses the retained **2026-11-07** SEC EDGAR 10-K snapshot, including `$303,154M` FY2026 revenue and `$9,382M` owner earnings.
+- DCF bridge cash, debt, diluted shares, market price, and peer multiple are explicit analyst assumptions in offline mode unless a live SEC EDGAR fetch is enabled.
+- Trailing historical returns are estimates from the selected sample, not forward-looking forecasts. `COST` volatility and covariance inputs are parameterized rather than estimated from daily equity history.
+
+## Validation and evidence
+
+The project is designed so that important claims can be traced from visible output to a calculation, validation test, owner, and reversal trigger.
+
+- [`docs/visible-output.json`](docs/visible-output.json) — machine-readable source of truth for displayed results.
+- [`docs/visible-output.md`](docs/visible-output.md) — readable export of the same results.
+- [`docs/evidence-graph.csv`](docs/evidence-graph.csv) — claim-to-evidence graph with validation and ownership fields.
+- [`docs/decision-memo.md`](docs/decision-memo.md) — committee recommendation and reversal conditions.
+- [`docs/validation-and-ai-use.md`](docs/validation-and-ai-use.md) — AI disclosure, prompts, output guard, and validation record.
+- [`docs/cold-run-log.md`](docs/cold-run-log.md) — fresh environment and application verification log.
+
+The test suite covers known-answer calculations, complete-month handling, loud failure behavior, cross-component wiring, the AI output guard, and the evidence-graph schema. The current suite passes **8/8 tests**.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [`app.py`](app.py) | Streamlit decision workbench |
+| [`src/corporate.py`](src/corporate.py) | WACC, DCF, reverse DCF, peer check, and 10-K screens |
+| [`src/edgar_facts.py`](src/edgar_facts.py) | SEC EDGAR XBRL parsing and quality panels |
+| [`src/portfolio_engine.py`](src/portfolio_engine.py) | Complete-month loader, optimizer, costs, hurdle, and loss checks |
+| [`src/results.py`](src/results.py) | Single source of truth connecting corporate and portfolio outputs |
+| [`src/ai_advisor.py`](src/ai_advisor.py) | AI prompt builder, integration, manual fallback, and output audit |
+| [`export_results.py`](export_results.py) | Regenerates visible JSON and Markdown outputs |
+| [`tests/test_capstone.py`](tests/test_capstone.py) | Automated validation suite |
+| [`docs/manifest.md`](docs/manifest.md) | Submission and evidence checklist |
+
+## Further reading
+
+- [Decision memo](docs/decision-memo.md)
+- [Launch post](docs/launch-post.md)
+- [Validation and AI-use record](docs/validation-and-ai-use.md)
+- [Visible output](docs/visible-output.md)
+- [Evidence graph](docs/evidence-graph.csv)
+
+I built this as an educational financial-analysis system. It is not a recommendation to buy, sell, or hold any security, and it should not be used for live investment decisions without independent review.
