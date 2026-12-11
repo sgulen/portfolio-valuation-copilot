@@ -1,4 +1,4 @@
-# Decision Memo â€” Portfolio & Valuation Copilot
+# Decision Memo Portfolio & Valuation Copilot
 
 AI disclosure: I used OpenAI Codex, Gemini, and Purdue GenAI Studio (with manual verification) to assist with code integration, test scaffolding, and qualitative risk synthesis. Every number below is generated from `src/results.py` (`docs/visible-output.json`), and the analysis and decision are mine.  
 Educational notice: This memo is for educational purposes only and is not investment advice.
