@@ -21,7 +21,48 @@ Educational notice: This system is for educational purposes only and is not inve
 - **Load-Bearing Generative AI & Guard (`src/ai_advisor.py`):**
   - Function: `src/ai_advisor.py::call_genai_studio` (Purdue GenAI Studio API / documented Manual AI Protocol fallback) + `src/ai_advisor.py::audit_ai_output` (numeric grounding + verdict-consistency guard).
 
-## Setup and Run (Cold-Run Instructions)
+## Setup and Run
+
+Open PowerShell and move into the repository:
+
+```powershell
+cd "C:\Users\roseg\OneDrive\Desktop\Finance_AI_Selin_Gulen\portfolio-valuation-copilot"
+
+# First run only: create the local environment and install dependencies.
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+For later runs, activate the existing environment and launch the app:
+
+```powershell
+cd "C:\Users\roseg\OneDrive\Desktop\Finance_AI_Selin_Gulen\portfolio-valuation-copilot"
+.\.venv\Scripts\Activate.ps1
+python -m streamlit run app.py
+```
+
+Open `http://localhost:8501` in a browser. Press `Ctrl+C` in PowerShell to stop Streamlit.
+
+Run the validation and export steps when you want to recheck or refresh the visible outputs:
+
+```powershell
+python -m unittest discover -s tests -v
+python export_results.py
+```
+
+If PowerShell blocks environment activation, run Streamlit directly from the existing environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+For the documented fresh-environment timing and headless HTTP check, see [`docs/cold-run-log.md`](docs/cold-run-log.md).
+
+### Cold-run command sequence
+
+The complete first-run sequence is:
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
