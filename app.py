@@ -65,7 +65,7 @@ with st.sidebar:
     include_corporate_sleeve = st.toggle("Allow research-gated single-stock sleeve", value=True)
 
     st.divider()
-    st.header("2. Corporate Research Sleeve (P1)")
+    st.header("2. Corporate Research Sleeve")
     ticker = st.text_input("Candidate Stock Ticker", value="COST", max_chars=10).strip().upper() or "COST"
     base_revenue = st.number_input("Base revenue ($M)", min_value=1.0, value=303154.0, step=1000.0)
     starting_fcff = st.number_input("Starting owner earnings / FCFF ($M)", min_value=1.0, value=9382.0, step=100.0)
@@ -134,7 +134,7 @@ st.caption(
     f"Data as-of {base['as_of_date']} ({base['observations']} complete months)."
 )
 
-tab1, tab2, tab3 = st.tabs(["1. Personalized Robo-Portfolio & Scorecard", "2. Corporate Research Gate (P1)", "3. GenAI Advisor Brief & Audit"])
+tab1, tab2, tab3 = st.tabs(["1. Personalized Robo-Portfolio & Scorecard", "2. Corporate Research Gate", "3. GenAI Advisor Brief & Audit"])
 
 with tab1:
     st.subheader(f"Personalized Dollar Allocation (${initial_investment:,.0f})")
@@ -150,7 +150,7 @@ with tab1:
     st.dataframe(robo_scorecard(constrained, bundle["max_window_weight_shift"], issuer_limit), hide_index=True, width="stretch")
 
     if constrained["weights"]:
-        st.subheader(f"Historical Growth of ${initial_investment:,.0f} (+${monthly_contribution:,.0f}/mo, Complete Months)")
+        st.subheader(f"Historical Growth of USD {initial_investment:,.0f} (+{monthly_contribution:,.0f}/mo, Complete Months)")
         growth_df = pd.DataFrame(build_growth_series(PRICES_PATH, constrained["weights"], initial_investment, monthly_contribution))
         st.line_chart(growth_df, x="Date", y=["Personalized Portfolio ($)", "Benchmark 40/60 ($)"])
 
@@ -238,7 +238,7 @@ with tab2:
 
 with tab3:
     st.subheader("Load-Bearing Qualitative Synthesis & Output Guard")
-    printed_text = printed_evidence_text(bundle)
+    printed_text = printed_evidence_text(bundle, client_horizon=int(client_horizon), initial_investment=initial_investment)
     qual_note = st.text_area(
         "Qualitative 10-K / Client Mandate Note (what code cannot quantify)",
         value=f"Client ({age}y, {goal}, {client_horizon}y horizon) considers {corp['ticker']}. Membership renewal supports resilient cash flow, yet valuation sits above DCF base case and the 36-month estimation window shifts weights beyond the 10% stop trigger.",
@@ -258,15 +258,19 @@ with tab3:
         else:
             st.session_state["ai_brief"] = text
 
-    default_brief = (
-        f"**Action: {bundle['portfolio_action']} | System Verdict: {bundle['system_verdict']}.**\n\n"
-        f"For this {client_horizon}-year {risk_profile.lower()} client profile (${initial_investment:,.0f}), "
-        f"{corp.get('ticker', 'COST')} passes the Buffett and Burry 10-K screens, yet its DCF base value of "
-        f"${corp.get('value_per_share', 0):,.2f} sits below the ${corp.get('market_share_price', 0):,.2f} "
-        f"market reference (implied 5Y annual return {corp.get('dcf_implied_annual_return', 0):.2%}), so the optimizer allocates 0% to {corp.get('ticker', 'COST')}. "
+    value_relation = "above" if corp.get("value_per_share", 0) >= corp.get("market_share_price", 0) else "below"
+    stress_sentence = (
         f"Meanwhile, the core ETF mix shifts by {bundle['max_window_weight_shift']:.0%} under the 36-month window stress, exceeding the 10% stop trigger."
         if bundle["max_window_weight_shift"] is not None
-        else f"**Action: {bundle['portfolio_action']} | System Verdict: {bundle['system_verdict']}.**"
+        else "The 36-month window stop trigger is 10%."
+    )
+    default_brief = (
+        f"**Action: {bundle['portfolio_action']} | System Verdict: {bundle['system_verdict']}.**\n\n"
+        f"For this {client_horizon}-year {risk_profile.lower()} client profile (initial investment ${initial_investment:,.0f}), "
+        f"{corp.get('ticker', 'COST')} passes the Buffett and Burry 10-K screens, yet its DCF base value of "
+        f"${corp.get('value_per_share', 0):,.2f} sits {value_relation} the ${corp.get('market_share_price', 0):,.2f} "
+        f"market reference (implied 5Y annual return {corp.get('dcf_implied_annual_return', 0):.2%}), so the optimizer allocates 0% to {corp.get('ticker', 'COST')}. "
+        f"{stress_sentence}"
     )
     brief_text = st.text_area("AI / Committee Brief (editable to test guard)", value=st.session_state.get("ai_brief", default_brief), height=200)
     audit = audit_ai_output(brief_text, printed_text, bundle["portfolio_action"])

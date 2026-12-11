@@ -1,4 +1,4 @@
-"""Single source of truth combining Corporate Finance (P1) and Portfolio/Mandate (P2)."""
+"""Single source of truth combining corporate valuation and portfolio mandate analysis."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def run_integrated_system(
     edgar_user_agent: str = "",
     use_live_edgar: bool = False,
 ) -> dict[str, Any]:
-    """Execute P1 corporate valuation, P2 base portfolio, and all 4 required stress runs."""
+    """Execute the corporate valuation, base portfolio, and all 4 required stress runs."""
     corp_in = corporate_inputs or CorporateInputs()
     corp = run_corporate_valuation(corp_in, edgar_user_agent=edgar_user_agent, use_live_edgar=use_live_edgar)
 
@@ -139,13 +139,20 @@ def run_integrated_system(
     }
 
 
-def printed_evidence_text(bundle: dict[str, Any]) -> str:
+def printed_evidence_text(
+    bundle: dict[str, Any],
+    *,
+    client_horizon: int = 7,
+    initial_investment: float = 100_000.0,
+) -> str:
     """Format canonical printed numbers so the AI output guard checks against exact system outputs."""
     corp = bundle["corporate"]
     base = bundle["base_case"]
     c = base["portfolios"][2]
     lines = [
         f"Ticker: {corp.get('ticker')}",
+        f"Client horizon: {client_horizon} years",
+        f"Initial investment: ${initial_investment:,.0f}",
         f"Corporate gate: {corp.get('corporate_gate')}",
         f"WACC: {corp['wacc_detail']['wacc']:.2%}",
         f"Enterprise value: ${corp.get('enterprise_value', 0):,.1f}M",
@@ -166,6 +173,8 @@ def printed_evidence_text(bundle: dict[str, Any]) -> str:
         f"Reserve minimum: {base['reserve_minimum']:.2%}",
         f"Portfolio action: {bundle['portfolio_action']}",
         f"System verdict: {bundle['system_verdict']}",
+        "36-month window stop trigger: 10%",
+        f"Intrinsic value is {'above' if corp.get('value_per_share', 0) >= corp.get('market_share_price', 0) else 'below'} market reference",
     ]
     if c["weights"]:
         lines.append(f"Constrained gross return: {c['gross_return']:.2%}")
