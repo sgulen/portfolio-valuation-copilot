@@ -20,6 +20,7 @@ All **8 tests** passed after my final code edit (`Ran 8 tests in 5.068s — OK`)
 - **Old value -> New value (with units):** $880.00/share -> $400.00/share
 - **Human AI-off prediction (mechanism, direction, magnitude, decision effect):**
   - *Mechanism:* By lowering market price below $466.75, COST's 5-year DCF implied annual 5-year return becomes positive, making corporate_gate output PASS. The 8% COST cap remains under Meridian's 36-month window shift (>= 10%), keeping the decision to Reject Allocation.
+  - **Timestamp (ET) & Post-Run Git Commit URL:*** 2026-12-10 11:44 PM ET | https://github.com/sgulen/portfolio-valuation-copilot/commit/78838a160accb038199d5a01f9a3ea95200b5655 
   **Observed Result After AI-Closed Run:**
   - *Before:*
   - COST DCF value = $466.75/share (-46.96%)
