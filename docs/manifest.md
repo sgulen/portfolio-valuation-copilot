@@ -2,7 +2,7 @@
 
 | # | Item | Location (GitHub URL or YouTube URL) | Status / Details |
 |---:|---|---|---|
-| 1 | Repository | `https://github.com/sgulen/portfolio-valuation-copilot` | Update after push |
+| 1 | Repository | `https://github.com/sgulen/portfolio-valuation-copilot` | Complete |
 | 2 | README | `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/README.md` | Complete |
 | 3 | App source | `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/app.py` | Complete |
 | 4 | Calculation & integration source | `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/src/results.py` | Complete |
