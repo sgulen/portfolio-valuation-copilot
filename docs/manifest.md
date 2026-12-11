@@ -16,7 +16,7 @@
 | 10 | AI-component pointer | `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/src/ai_advisor.py` (`call_genai_studio` & `audit_ai_output`; validation in `docs/validation-and-ai-use.md`) | Complete |
 | 11 | Video 1 (How I built it with AI, <=6:00) | `https://youtu.be/oxZGLt7z0-I` â€” Title: `[Add title]` (Duration: `[M:SS]`) | Transcript: `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/docs/transcript-video-1.txt` |
 | 12 | Video 2 (Technical overview, <=10:00) | `https://youtu.be/3wCMQcgNJNY` â€” Title: `[Add title]` (Duration: `[M:SS]`) | Transcript: `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/docs/transcript-video-2.txt` |
-| 13 | Video 3 (Committee presentation opening live app, <=8:00) | `<YOUTUBE_URL_3>` â€” Title: `[Add title]` (Duration: `[M:SS]`) | Transcript: `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/docs/transcript-video-3.txt` |
+| 13 | Video 3 (Committee presentation opening live app, <=8:00) | `https://youtu.be/h9EGN8lMjCE` â€” Title: `[Add title]` (Duration: `[M:SS]`) | Transcript: `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/docs/transcript-video-3.txt` |
 | 14 | Cold-run log (optional corroboration) | `https://github.com/sgulen/portfolio-valuation-copilot/blob/main/docs/cold-run-log.md` | Complete |
 
 ## Video Timestamp Index (Use in-video MM:SS, not clock time)
