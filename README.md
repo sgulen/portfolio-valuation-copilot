@@ -68,10 +68,9 @@ The engine also evaluates a 36-month estimation window, a `-150 bps` equity-retu
 
 ### First run
 
-Open PowerShell and run:
+Open PowerShell in the repository root and run:
 
 ```powershell
-cd "C:\Users\roseg\OneDrive\Desktop\Finance_AI_Selin_Gulen\portfolio-valuation-copilot"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -80,7 +79,6 @@ python -m pip install -r requirements.txt
 ### Run the app again
 
 ```powershell
-cd "C:\Users\roseg\OneDrive\Desktop\Finance_AI_Selin_Gulen\portfolio-valuation-copilot"
 .\.venv\Scripts\Activate.ps1
 python -m streamlit run app.py
 ```
