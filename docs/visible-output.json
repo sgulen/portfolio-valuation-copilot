@@ -1,0 +1,1244 @@
+{
+  "corporate": {
+    "valid": true,
+    "ticker": "COST",
+    "company_name": "Costco Wholesale Corp.",
+    "as_of_date": "2026-09-01",
+    "wacc_detail": {
+      "cost_of_equity": 0.085,
+      "after_tax_cost_of_debt": 0.039375,
+      "wacc": 0.08271875000000001
+    },
+    "wacc_components": {
+      "risk_free_rate": 0.0425,
+      "beta": 0.85,
+      "equity_risk_premium": 0.05,
+      "pretax_cost_of_debt": 0.0525,
+      "tax_rate": 0.25,
+      "debt_weight": 0.05,
+      "source_date": "2026-09-01"
+    },
+    "fcff_path": [
+      10038.74,
+      10691.2581,
+      11332.733586,
+      11956.03393323,
+      12553.835629891499
+    ],
+    "pv_explicit_fcff": 44457.83575499404,
+    "terminal_value": 245272.33097879295,
+    "pv_terminal": 164842.9089180896,
+    "terminal_value_share": 0.7875887358908601,
+    "enterprise_value": 209300.74467308365,
+    "gross_cash": 12000.0,
+    "required_operating_cash": 6063.08,
+    "excess_cash_in_bridge": 5936.92,
+    "total_debt": 8000.0,
+    "equity_value": 207237.66467308367,
+    "diluted_shares": 444.0,
+    "value_per_share": 466.7514970114497,
+    "market_share_price": 880.0,
+    "upside_pct": -0.46960057157789803,
+    "dcf_implied_annual_return": -0.11911217103191718,
+    "downside_per_share": 337.309757502607,
+    "downside_loss_pct": -0.6166934573834011,
+    "reverse_dcf_growth_shift": 0.1542952180797622,
+    "implied_ev_to_revenue": 0.6904106318012748,
+    "peer_ev_to_revenue_multiple": 1.25,
+    "peer_implied_price": 848.8275225225225,
+    "peer_policy_note": "Wholesale/Big-Box Retail peer median EV/Revenue multiple (declared before valuation).",
+    "screen_source": "Retained from Project 2 Lab 19 & cost_buffett_memo.md (SEC EDGAR 10-K); DCF bridge/market inputs are analyst assumptions.",
+    "panel_checks": {
+      "Buffett": {
+        "ROE at least 15% every year": "pass",
+        "Owner earnings positive every year": "pass",
+        "Owner earnings grew from first to last year": "pass"
+      },
+      "Graham": {
+        "Current ratio of 2 or more, latest year": "fail",
+        "Net income positive every year": "pass",
+        "Net income grew from first to last year": "pass"
+      },
+      "Burry": {
+        "Operating cash flow at least net income every year": "pass",
+        "Liabilities no more than twice equity, latest year": "pass"
+      }
+    },
+    "edgar_error": null,
+    "corporate_gate": "WATCH"
+  },
+  "base_case": {
+    "as_of_date": "2026-09-01",
+    "observations": 58,
+    "window": "All 58 complete monthly returns",
+    "objective_return": 0.065,
+    "cpi_rate": 0.025,
+    "cpi_plus_4_hurdle": 0.065,
+    "reserve_minimum": 0.03,
+    "max_loss_limit": 0.15,
+    "rebalance_cost_bps": 10.0,
+    "equity_return_haircut": 0.0,
+    "expected_returns": {
+      "BIL": 0.03724997699551867,
+      "IEF": -0.019847056342364295,
+      "LQD": -0.009191016606502865,
+      "ACWI": 0.1192132596860222,
+      "COST": -0.11911217103191718
+    },
+    "volatilities": {
+      "BIL": 0.004715559972401696,
+      "IEF": 0.07764729796558335,
+      "LQD": 0.09954743365357707,
+      "ACWI": 0.1493286232003598,
+      "COST": 0.22
+    },
+    "portfolios": [
+      {
+        "name": "Equal weight",
+        "weights": {
+          "BIL": 0.2,
+          "IEF": 0.2,
+          "LQD": 0.2,
+          "ACWI": 0.2,
+          "COST": 0.2
+        },
+        "gross_return": 0.001662598540151306,
+        "cost_drag": 0.0025,
+        "net_return": -0.000837401459848694,
+        "margin_over_objective": -0.06583740145984869,
+        "margin_over_cpi4": -0.06583740145984869,
+        "volatility": 0.08577466031062395,
+        "reserve_eligible_weight": 0.4,
+        "worst_12m_return": -0.22410162627609412,
+        "checks": [
+          {
+            "rule": "Weights sum to 100%",
+            "value": 1.0,
+            "threshold": 1.0,
+            "status": "PASS"
+          },
+          {
+            "rule": "Long-only weights",
+            "value": 0.2,
+            "threshold": 0.0,
+            "status": "PASS"
+          },
+          {
+            "rule": "Net return meets nominal objective",
+            "value": -0.000837401459848694,
+            "threshold": 0.065,
+            "status": "FAIL"
+          },
+          {
+            "rule": "Net return meets CPI + 4% mandate hurdle",
+            "value": -0.000837401459848694,
+            "threshold": 0.065,
+            "status": "FAIL"
+          },
+          {
+            "rule": "Reserve-eligible weight meets minimum",
+            "value": 0.4,
+            "threshold": 0.03,
+            "status": "PASS"
+          },
+          {
+            "rule": "Worst 12-month loss within binding max-loss limit",
+            "value": 0.22410162627609412,
+            "threshold": 0.15,
+            "status": "FAIL"
+          },
+          {
+            "rule": "Single-issuer limit (COST <= 8%)",
+            "value": 0.2,
+            "threshold": 0.08,
+            "status": "FAIL"
+          }
+        ],
+        "verdict": "FAIL",
+        "failed_rules": [
+          "Net return meets nominal objective",
+          "Net return meets CPI + 4% mandate hurdle",
+          "Worst 12-month loss within binding max-loss limit",
+          "Single-issuer limit (COST <= 8%)"
+        ]
+      },
+      {
+        "name": "Benchmark (40% LQD / 60% ACWI)",
+        "weights": {
+          "BIL": 0.0,
+          "IEF": 0.0,
+          "LQD": 0.4,
+          "ACWI": 0.6,
+          "COST": 0.0
+        },
+        "gross_return": 0.06785154916901218,
+        "cost_drag": 0.0034799999999999996,
+        "net_return": 0.06437154916901218,
+        "margin_over_objective": -0.0006284508309878228,
+        "margin_over_cpi4": -0.0006284508309878228,
+        "volatility": 0.12371829471414025,
+        "reserve_eligible_weight": 0.0,
+        "worst_12m_return": -0.1807054943968892,
+        "checks": [
+          {
+            "rule": "Weights sum to 100%",
+            "value": 1.0,
+            "threshold": 1.0,
+            "status": "PASS"
+          },
+          {
+            "rule": "Long-only weights",
+            "value": 0.0,
+            "threshold": 0.0,
+            "status": "PASS"
+          },
+          {
+            "rule": "Net return meets nominal objective",
+            "value": 0.06437154916901218,
+            "threshold": 0.065,
+            "status": "FAIL"
+          },
+          {
+            "rule": "Net return meets CPI + 4% mandate hurdle",
+            "value": 0.06437154916901218,
+            "threshold": 0.065,
+            "status": "FAIL"
+          },
+          {
+            "rule": "Reserve-eligible weight meets minimum",
+            "value": 0.0,
+            "threshold": 0.03,
+            "status": "FAIL"
+          },
+          {
+            "rule": "Worst 12-month loss within binding max-loss limit",
+            "value": 0.1807054943968892,
+            "threshold": 0.15,
+            "status": "FAIL"
+          },
+          {
+            "rule": "Single-issuer limit (COST <= 8%)",
+            "value": 0.0,
+            "threshold": 0.08,
+            "status": "PASS"
+          }
+        ],
+        "verdict": "FAIL",
+        "failed_rules": [
+          "Net return meets nominal objective",
+          "Net return meets CPI + 4% mandate hurdle",
+          "Reserve-eligible weight meets minimum",
+          "Worst 12-month loss within binding max-loss limit"
+        ]
+      },
+      {
+        "name": "Constrained lowest-volatility portfolio",
+        "weights": {
+          "BIL": 0.6000000000000001,
+          "IEF": 0.0,
+          "LQD": 0.0,
+          "ACWI": 0.4,
+          "COST": 0.0
+        },
+        "gross_return": 0.07003529007172009,
+        "cost_drag": 0.0031200000000000004,
+        "net_return": 0.06691529007172009,
+        "margin_over_objective": 0.0019152900717200882,
+        "margin_over_cpi4": 0.0019152900717200882,
+        "volatility": 0.06047558050900506,
+        "reserve_eligible_weight": 0.6000000000000001,
+        "worst_12m_return": -0.06507544949931354,
+        "checks": [
+          {
+            "rule": "Weights sum to 100%",
+            "value": 1.0,
+            "threshold": 1.0,
+            "status": "PASS"
+          },
+          {
+            "rule": "Long-only weights",
+            "value": 0.0,
+            "threshold": 0.0,
+            "status": "PASS"
+          },
+          {
+            "rule": "Net return meets nominal objective",
+            "value": 0.06691529007172009,
+            "threshold": 0.065,
+            "status": "PASS"
+          },
+          {
+            "rule": "Net return meets CPI + 4% mandate hurdle",
+            "value": 0.06691529007172009,
+            "threshold": 0.065,
+            "status": "PASS"
+          },
+          {
+            "rule": "Reserve-eligible weight meets minimum",
+            "value": 0.6000000000000001,
+            "threshold": 0.03,
+            "status": "PASS"
+          },
+          {
+            "rule": "Worst 12-month loss within binding max-loss limit",
+            "value": 0.06507544949931354,
+            "threshold": 0.15,
+            "status": "PASS"
+          },
+          {
+            "rule": "Single-issuer limit (COST <= 8%)",
+            "value": 0.0,
+            "threshold": 0.08,
+            "status": "PASS"
+          }
+        ],
+        "verdict": "PASS",
+        "failed_rules": []
+      }
+    ]
+  },
+  "stresses": {
+    "window_36m": {
+      "as_of_date": "2026-09-01",
+      "observations": 36,
+      "window": "Last 36 monthly returns",
+      "objective_return": 0.065,
+      "cpi_rate": 0.025,
+      "cpi_plus_4_hurdle": 0.065,
+      "reserve_minimum": 0.03,
+      "max_loss_limit": 0.15,
+      "rebalance_cost_bps": 10.0,
+      "equity_return_haircut": 0.0,
+      "expected_returns": {
+        "BIL": 0.04365966964382073,
+        "IEF": 0.030695544173155898,
+        "LQD": 0.048428387320569054,
+        "ACWI": 0.20504012075969835,
+        "COST": -0.11911217103191718
+      },
+      "volatilities": {
+        "BIL": 0.0021348587905570065,
+        "IEF": 0.06660157538806753,
+        "LQD": 0.07822429640134586,
+        "ACWI": 0.11532702264560958,
+        "COST": 0.22
+      },
+      "portfolios": [
+        {
+          "name": "Equal weight",
+          "weights": {
+            "BIL": 0.2,
+            "IEF": 0.2,
+            "LQD": 0.2,
+            "ACWI": 0.2,
+            "COST": 0.2
+          },
+          "gross_return": 0.04174231017306537,
+          "cost_drag": 0.0025,
+          "net_return": 0.03924231017306537,
+          "margin_over_objective": -0.025757689826934632,
+          "margin_over_cpi4": -0.025757689826934632,
+          "volatility": 0.07377424811038935,
+          "reserve_eligible_weight": 0.4,
+          "worst_12m_return": -0.09952566488918038,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.2,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.03924231017306537,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.03924231017306537,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.4,
+              "threshold": 0.03,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.09952566488918038,
+              "threshold": 0.15,
+              "status": "PASS"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.2,
+              "threshold": 0.08,
+              "status": "FAIL"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Net return meets nominal objective",
+            "Net return meets CPI + 4% mandate hurdle",
+            "Single-issuer limit (COST <= 8%)"
+          ]
+        },
+        {
+          "name": "Benchmark (40% LQD / 60% ACWI)",
+          "weights": {
+            "BIL": 0.0,
+            "IEF": 0.0,
+            "LQD": 0.4,
+            "ACWI": 0.6,
+            "COST": 0.0
+          },
+          "gross_return": 0.14239542738404662,
+          "cost_drag": 0.0034799999999999996,
+          "net_return": 0.1389154273840466,
+          "margin_over_objective": 0.0739154273840466,
+          "margin_over_cpi4": 0.0739154273840466,
+          "volatility": 0.09309113754019835,
+          "reserve_eligible_weight": 0.0,
+          "worst_12m_return": 0.062498010896566036,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.1389154273840466,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.1389154273840466,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.0,
+              "threshold": 0.03,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.0,
+              "threshold": 0.15,
+              "status": "PASS"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Reserve-eligible weight meets minimum"
+          ]
+        },
+        {
+          "name": "Constrained lowest-volatility portfolio",
+          "weights": {
+            "BIL": 0.8500000000000001,
+            "IEF": 0.0,
+            "LQD": 0.0,
+            "ACWI": 0.15000000000000002,
+            "COST": 0.0
+          },
+          "gross_return": 0.06786673731120238,
+          "cost_drag": 0.0026700000000000005,
+          "net_return": 0.06519673731120237,
+          "margin_over_objective": 0.0001967373112023718,
+          "margin_over_cpi4": 0.0001967373112023718,
+          "volatility": 0.01767182897006594,
+          "reserve_eligible_weight": 0.8500000000000001,
+          "worst_12m_return": 0.05351588709413169,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.06519673731120237,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.06519673731120237,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.8500000000000001,
+              "threshold": 0.03,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.0,
+              "threshold": 0.15,
+              "status": "PASS"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS",
+          "failed_rules": []
+        }
+      ]
+    },
+    "estimates_minus_150bps": {
+      "as_of_date": "2026-09-01",
+      "observations": 58,
+      "window": "All 58 complete monthly returns",
+      "objective_return": 0.065,
+      "cpi_rate": 0.025,
+      "cpi_plus_4_hurdle": 0.065,
+      "reserve_minimum": 0.03,
+      "max_loss_limit": 0.15,
+      "rebalance_cost_bps": 10.0,
+      "equity_return_haircut": -0.015,
+      "expected_returns": {
+        "BIL": 0.03724997699551867,
+        "IEF": -0.019847056342364295,
+        "LQD": -0.009191016606502865,
+        "ACWI": 0.1042132596860222,
+        "COST": -0.1341121710319172
+      },
+      "volatilities": {
+        "BIL": 0.004715559972401696,
+        "IEF": 0.07764729796558335,
+        "LQD": 0.09954743365357707,
+        "ACWI": 0.1493286232003598,
+        "COST": 0.22
+      },
+      "portfolios": [
+        {
+          "name": "Equal weight",
+          "weights": {
+            "BIL": 0.2,
+            "IEF": 0.2,
+            "LQD": 0.2,
+            "ACWI": 0.2,
+            "COST": 0.2
+          },
+          "gross_return": -0.004337401459848696,
+          "cost_drag": 0.0025,
+          "net_return": -0.0068374014598486955,
+          "margin_over_objective": -0.0718374014598487,
+          "margin_over_cpi4": -0.0718374014598487,
+          "volatility": 0.08577466031062395,
+          "reserve_eligible_weight": 0.4,
+          "worst_12m_return": -0.22410162627609412,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.2,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": -0.0068374014598486955,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": -0.0068374014598486955,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.4,
+              "threshold": 0.03,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.22410162627609412,
+              "threshold": 0.15,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.2,
+              "threshold": 0.08,
+              "status": "FAIL"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Net return meets nominal objective",
+            "Net return meets CPI + 4% mandate hurdle",
+            "Worst 12-month loss within binding max-loss limit",
+            "Single-issuer limit (COST <= 8%)"
+          ]
+        },
+        {
+          "name": "Benchmark (40% LQD / 60% ACWI)",
+          "weights": {
+            "BIL": 0.0,
+            "IEF": 0.0,
+            "LQD": 0.4,
+            "ACWI": 0.6,
+            "COST": 0.0
+          },
+          "gross_return": 0.05885154916901217,
+          "cost_drag": 0.0034799999999999996,
+          "net_return": 0.05537154916901217,
+          "margin_over_objective": -0.00962845083098783,
+          "margin_over_cpi4": -0.00962845083098783,
+          "volatility": 0.12371829471414025,
+          "reserve_eligible_weight": 0.0,
+          "worst_12m_return": -0.1807054943968892,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.05537154916901217,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.05537154916901217,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.0,
+              "threshold": 0.03,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.1807054943968892,
+              "threshold": 0.15,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Net return meets nominal objective",
+            "Net return meets CPI + 4% mandate hurdle",
+            "Reserve-eligible weight meets minimum",
+            "Worst 12-month loss within binding max-loss limit"
+          ]
+        },
+        {
+          "name": "Constrained lowest-volatility portfolio",
+          "weights": {
+            "BIL": 0.5,
+            "IEF": 0.0,
+            "LQD": 0.0,
+            "ACWI": 0.5,
+            "COST": 0.0
+          },
+          "gross_return": 0.07073161834077044,
+          "cost_drag": 0.0033,
+          "net_return": 0.06743161834077044,
+          "margin_over_objective": 0.002431618340770436,
+          "margin_over_cpi4": 0.002431618340770436,
+          "volatility": 0.07526723552444067,
+          "reserve_eligible_weight": 0.5,
+          "worst_12m_return": -0.08492909043960695,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.06743161834077044,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.06743161834077044,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.5,
+              "threshold": 0.03,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.08492909043960695,
+              "threshold": 0.15,
+              "status": "PASS"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS",
+          "failed_rules": []
+        }
+      ]
+    },
+    "costs_plus_50bps": {
+      "as_of_date": "2026-09-01",
+      "observations": 58,
+      "window": "All 58 complete monthly returns",
+      "objective_return": 0.065,
+      "cpi_rate": 0.025,
+      "cpi_plus_4_hurdle": 0.065,
+      "reserve_minimum": 0.03,
+      "max_loss_limit": 0.15,
+      "rebalance_cost_bps": 60.0,
+      "equity_return_haircut": 0.0,
+      "expected_returns": {
+        "BIL": 0.03724997699551867,
+        "IEF": -0.019847056342364295,
+        "LQD": -0.009191016606502865,
+        "ACWI": 0.1192132596860222,
+        "COST": -0.11911217103191718
+      },
+      "volatilities": {
+        "BIL": 0.004715559972401696,
+        "IEF": 0.07764729796558335,
+        "LQD": 0.09954743365357707,
+        "ACWI": 0.1493286232003598,
+        "COST": 0.22
+      },
+      "portfolios": [
+        {
+          "name": "Equal weight",
+          "weights": {
+            "BIL": 0.2,
+            "IEF": 0.2,
+            "LQD": 0.2,
+            "ACWI": 0.2,
+            "COST": 0.2
+          },
+          "gross_return": 0.001662598540151306,
+          "cost_drag": 0.0075,
+          "net_return": -0.005837401459848694,
+          "margin_over_objective": -0.0708374014598487,
+          "margin_over_cpi4": -0.0708374014598487,
+          "volatility": 0.08577466031062395,
+          "reserve_eligible_weight": 0.4,
+          "worst_12m_return": -0.22410162627609412,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.2,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": -0.005837401459848694,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": -0.005837401459848694,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.4,
+              "threshold": 0.03,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.22410162627609412,
+              "threshold": 0.15,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.2,
+              "threshold": 0.08,
+              "status": "FAIL"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Net return meets nominal objective",
+            "Net return meets CPI + 4% mandate hurdle",
+            "Worst 12-month loss within binding max-loss limit",
+            "Single-issuer limit (COST <= 8%)"
+          ]
+        },
+        {
+          "name": "Benchmark (40% LQD / 60% ACWI)",
+          "weights": {
+            "BIL": 0.0,
+            "IEF": 0.0,
+            "LQD": 0.4,
+            "ACWI": 0.6,
+            "COST": 0.0
+          },
+          "gross_return": 0.06785154916901218,
+          "cost_drag": 0.00848,
+          "net_return": 0.059371549169012175,
+          "margin_over_objective": -0.005628450830987827,
+          "margin_over_cpi4": -0.005628450830987827,
+          "volatility": 0.12371829471414025,
+          "reserve_eligible_weight": 0.0,
+          "worst_12m_return": -0.1807054943968892,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.059371549169012175,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.059371549169012175,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.0,
+              "threshold": 0.03,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.1807054943968892,
+              "threshold": 0.15,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Net return meets nominal objective",
+            "Net return meets CPI + 4% mandate hurdle",
+            "Reserve-eligible weight meets minimum",
+            "Worst 12-month loss within binding max-loss limit"
+          ]
+        },
+        {
+          "name": "Constrained lowest-volatility portfolio",
+          "weights": {
+            "BIL": 0.55,
+            "IEF": 0.0,
+            "LQD": 0.0,
+            "ACWI": 0.45,
+            "COST": 0.0
+          },
+          "gross_return": 0.07413345420624526,
+          "cost_drag": 0.00821,
+          "net_return": 0.06592345420624526,
+          "margin_over_objective": 0.0009234542062452611,
+          "margin_over_cpi4": 0.0009234542062452611,
+          "volatility": 0.06786951809956708,
+          "reserve_eligible_weight": 0.55,
+          "worst_12m_return": -0.0750016106517557,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.06592345420624526,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.06592345420624526,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.55,
+              "threshold": 0.03,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.0750016106517557,
+              "threshold": 0.15,
+              "status": "PASS"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS",
+          "failed_rules": []
+        }
+      ]
+    },
+    "constraints_tightened": {
+      "as_of_date": "2026-09-01",
+      "observations": 58,
+      "window": "All 58 complete monthly returns",
+      "objective_return": 0.065,
+      "cpi_rate": 0.025,
+      "cpi_plus_4_hurdle": 0.065,
+      "reserve_minimum": 0.08,
+      "max_loss_limit": 0.13,
+      "rebalance_cost_bps": 10.0,
+      "equity_return_haircut": 0.0,
+      "expected_returns": {
+        "BIL": 0.03724997699551867,
+        "IEF": -0.019847056342364295,
+        "LQD": -0.009191016606502865,
+        "ACWI": 0.1192132596860222,
+        "COST": -0.11911217103191718
+      },
+      "volatilities": {
+        "BIL": 0.004715559972401696,
+        "IEF": 0.07764729796558335,
+        "LQD": 0.09954743365357707,
+        "ACWI": 0.1493286232003598,
+        "COST": 0.22
+      },
+      "portfolios": [
+        {
+          "name": "Equal weight",
+          "weights": {
+            "BIL": 0.2,
+            "IEF": 0.2,
+            "LQD": 0.2,
+            "ACWI": 0.2,
+            "COST": 0.2
+          },
+          "gross_return": 0.001662598540151306,
+          "cost_drag": 0.0025,
+          "net_return": -0.000837401459848694,
+          "margin_over_objective": -0.06583740145984869,
+          "margin_over_cpi4": -0.06583740145984869,
+          "volatility": 0.08577466031062395,
+          "reserve_eligible_weight": 0.4,
+          "worst_12m_return": -0.22410162627609412,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.2,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": -0.000837401459848694,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": -0.000837401459848694,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.4,
+              "threshold": 0.08,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.22410162627609412,
+              "threshold": 0.13,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.2,
+              "threshold": 0.08,
+              "status": "FAIL"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Net return meets nominal objective",
+            "Net return meets CPI + 4% mandate hurdle",
+            "Worst 12-month loss within binding max-loss limit",
+            "Single-issuer limit (COST <= 8%)"
+          ]
+        },
+        {
+          "name": "Benchmark (40% LQD / 60% ACWI)",
+          "weights": {
+            "BIL": 0.0,
+            "IEF": 0.0,
+            "LQD": 0.4,
+            "ACWI": 0.6,
+            "COST": 0.0
+          },
+          "gross_return": 0.06785154916901218,
+          "cost_drag": 0.0034799999999999996,
+          "net_return": 0.06437154916901218,
+          "margin_over_objective": -0.0006284508309878228,
+          "margin_over_cpi4": -0.0006284508309878228,
+          "volatility": 0.12371829471414025,
+          "reserve_eligible_weight": 0.0,
+          "worst_12m_return": -0.1807054943968892,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.06437154916901218,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.06437154916901218,
+              "threshold": 0.065,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.1807054943968892,
+              "threshold": 0.13,
+              "status": "FAIL"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "FAIL",
+          "failed_rules": [
+            "Net return meets nominal objective",
+            "Net return meets CPI + 4% mandate hurdle",
+            "Reserve-eligible weight meets minimum",
+            "Worst 12-month loss within binding max-loss limit"
+          ]
+        },
+        {
+          "name": "Constrained lowest-volatility portfolio",
+          "weights": {
+            "BIL": 0.6000000000000001,
+            "IEF": 0.0,
+            "LQD": 0.0,
+            "ACWI": 0.4,
+            "COST": 0.0
+          },
+          "gross_return": 0.07003529007172009,
+          "cost_drag": 0.0031200000000000004,
+          "net_return": 0.06691529007172009,
+          "margin_over_objective": 0.0019152900717200882,
+          "margin_over_cpi4": 0.0019152900717200882,
+          "volatility": 0.06047558050900506,
+          "reserve_eligible_weight": 0.6000000000000001,
+          "worst_12m_return": -0.06507544949931354,
+          "checks": [
+            {
+              "rule": "Weights sum to 100%",
+              "value": 1.0,
+              "threshold": 1.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Long-only weights",
+              "value": 0.0,
+              "threshold": 0.0,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets nominal objective",
+              "value": 0.06691529007172009,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Net return meets CPI + 4% mandate hurdle",
+              "value": 0.06691529007172009,
+              "threshold": 0.065,
+              "status": "PASS"
+            },
+            {
+              "rule": "Reserve-eligible weight meets minimum",
+              "value": 0.6000000000000001,
+              "threshold": 0.08,
+              "status": "PASS"
+            },
+            {
+              "rule": "Worst 12-month loss within binding max-loss limit",
+              "value": 0.06507544949931354,
+              "threshold": 0.13,
+              "status": "PASS"
+            },
+            {
+              "rule": "Single-issuer limit (COST <= 8%)",
+              "value": 0.0,
+              "threshold": 0.08,
+              "status": "PASS"
+            }
+          ],
+          "verdict": "PASS",
+          "failed_rules": []
+        }
+      ]
+    }
+  },
+  "max_window_weight_shift": 0.25,
+  "corporate_weight_in_constrained": 0.0,
+  "portfolio_action": "REJECT ALLOCATION",
+  "system_verdict": "DEFER / REVISE",
+  "decision_summary": "Reject immediate allocation and defer system adoption for live capital: 36-month window shifts weights by 25% (>= 10% stop trigger).",
+  "stress_passes": {
+    "window_below_10pp": false,
+    "estimates_pass": true,
+    "costs_pass": true,
+    "constraints_pass": true
+  },
+  "reversal_trigger": "Reconsider allocation only if 36-month weight shift falls below 10 percentage points, net return clears both 6.50% and CPI+4% (6.50%) under +50 bps cost stress, and COST DCF implied annual return turns positive with Buffett/Burry screens passing.",
+  "independent_checks": {
+    "lab05_dcf": {
+      "value_per_share": 27.497370398196836,
+      "expected": 27.49737,
+      "passes_cent": true
+    },
+    "two_asset_analytic": {
+      "computed_return": 0.06,
+      "expected_return": 0.06,
+      "computed_volatility": 0.11180339887498948,
+      "expected_volatility": 0.11180339887498948,
+      "passes": true
+    }
+  }
+}

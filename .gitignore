@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environments & secrets
+.venv/
+venv/
+.env
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
