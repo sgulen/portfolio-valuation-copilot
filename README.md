@@ -4,7 +4,7 @@ An explainable Python and Streamlit decision workbench that connects corporate v
 
 I built this capstone to answer a practical question: **can a portfolio recommendation still pass when a company-level valuation gate, portfolio rules, implementation costs, and estimation-window stress are evaluated together?** In this run, the system’s answer is no: it rejects immediate allocation and defers live decision use until the methodology is revised.
 
-> Educational purposes only. This project is not investment advice.
+> Educational purposes only. This project is not investment advice. OpenAI Codex, Gemini, and Purdue GenAI Studio for coding, testing, and qualitative synthesis.
 
 ## Decision at a glance
 
