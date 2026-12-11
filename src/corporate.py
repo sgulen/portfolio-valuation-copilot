@@ -9,13 +9,13 @@ from typing import Any
 from src.edgar_facts import EdgarError, analyze_company_facts
 
 
-# Verified 10-K summary retained from Project 2 Lab 19 & memos/cost_buffett_memo.md (2026-11-07 SEC run).
+# Verified 10-K summary from the 2026-11-07 SEC EDGAR run.
 # Non-10-K DCF parameters (market price, WACC components, growth path, peer multiple) are analyst assumptions.
 COST_VERIFIED_SNAPSHOT: dict[str, Any] = {
     "ticker": "COST",
     "company": "COSTCO WHOLESALE CORP (Verified 2026-11-07 SEC 10-K Snapshot)",
     "as_of_date": "2026-11-07",
-    "source_note": "Retained from Project 2 Lab 19 & cost_buffett_memo.md (SEC EDGAR 10-K); DCF bridge/market inputs are analyst assumptions.",
+    "source_note": "SEC EDGAR 10-K snapshot from the 2026-11-07 run; DCF bridge/market inputs are analyst assumptions.",
     "fy2022_revenue_m": 226954.0,
     "fy2026_revenue_m": 303154.0,
     "fy2022_owner_earnings_m": 3501.0,
@@ -290,3 +290,4 @@ def lab05_known_answer_dcf() -> dict[str, Any]:
         "expected": 27.49737,
         "passes_cent": abs(res["value_per_share"] - 27.49737) <= 0.01,
     }
+

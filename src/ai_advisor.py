@@ -72,8 +72,8 @@ def build_committee_prompt(printed_text: str, qualitative_filing_note: str) -> s
         "You are a skeptical buy-side investment-committee analyst. "
         "Use ONLY the numbers printed in the Verified System Evidence block below. "
         "Do NOT invent any new numbers, prices, ratios, or percentages. "
-        "Synthesize how the corporate valuation/10-K screen (Project 1) and the Meridian portfolio/mandate "
-        "stress checks (Project 2) interact, evaluate the qualitative 10-K/mandate risk note, "
+        "Synthesize how the corporate valuation/10-K screen and the Meridian portfolio/mandate "
+        "stress checks interact, evaluate the qualitative 10-K/mandate risk note, "
         "and produce:\n"
         "1. Two-part summary (Portfolio Action + System Approval Verdict) consistent with the printed verdicts.\n"
         "2. Corporate vs. Portfolio tension (explain any divergence between business quality, valuation, and portfolio risk).\n"
@@ -117,3 +117,4 @@ def call_genai_studio(
         return content, None
     except (requests.RequestException, KeyError, IndexError, TypeError, ValueError) as exc:
         return None, f"GenAI API call failed ({exc}). Use the documented Manual AI Protocol fallback."
+

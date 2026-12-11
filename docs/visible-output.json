@@ -47,7 +47,7 @@
     "peer_ev_to_revenue_multiple": 1.25,
     "peer_implied_price": 848.8275225225225,
     "peer_policy_note": "Wholesale/Big-Box Retail peer median EV/Revenue multiple (declared before valuation).",
-    "screen_source": "Retained from Project 2 Lab 19 & cost_buffett_memo.md (SEC EDGAR 10-K); DCF bridge/market inputs are analyst assumptions.",
+    "screen_source": "SEC EDGAR 10-K snapshot from the 2026-11-07 run; DCF bridge/market inputs are analyst assumptions.",
     "panel_checks": {
       "Buffett": {
         "ROE at least 15% every year": "pass",
